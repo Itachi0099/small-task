@@ -1,0 +1,7 @@
+{
+  "name": "small-task-assignments",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}

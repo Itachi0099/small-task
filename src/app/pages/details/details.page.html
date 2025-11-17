@@ -1,0 +1,29 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>Details</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  <ion-header collapse="condense">
+    <ion-toolbar>
+      <ion-title size="large">Details</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <ng-container *ngIf="detailData; else missingData">
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>Data Received</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <p><strong>ID:</strong> {{ detailData!.id }}</p>
+        <p><strong>Name:</strong> {{ detailData!.name }}</p>
+      </ion-card-content>
+    </ion-card>
+  </ng-container>
+
+  <ng-template #missingData>
+    <p>No data received.</p>
+  </ng-template>
+</ion-content>

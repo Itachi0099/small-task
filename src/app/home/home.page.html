@@ -1,0 +1,153 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>Small Task Assignments</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-refresher slot="fixed" (ionRefresh)="handleRefresh($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  <ion-card>
+    <ion-card-header>
+      <ion-card-subtitle>Navigation Tasks</ion-card-subtitle>
+      <ion-card-title>Tasks 1 & 2</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-button expand="block" (click)="navigateToAbout()">
+        Go to About Page
+      </ion-button>
+      <ion-button expand="block" color="tertiary" (click)="goToDetails()">
+        Go to Details with Data
+      </ion-button>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-card>
+    <ion-card-header>
+      <ion-card-subtitle>UI Components</ion-card-subtitle>
+      <ion-card-title>Tasks 3 & 4</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-item lines="none">
+        <ion-label>Toggle Favorite</ion-label>
+        <ion-icon
+          [name]="isFavorite ? 'heart' : 'heart-outline'"
+          color="danger"
+          size="large"
+          (click)="toggleHeart()"
+          slot="end"
+        ></ion-icon>
+      </ion-item>
+
+      <ion-list>
+        <ion-item *ngFor="let item of items">
+          <ion-label>{{ item.label }}</ion-label>
+          <ion-buttons slot="end">
+            <ion-button fill="clear" color="danger" (click)="removeItem(item.id)">
+              <ion-icon slot="icon-only" name="trash"></ion-icon>
+            </ion-button>
+          </ion-buttons>
+        </ion-item>
+      </ion-list>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-card>
+    <ion-card-header>
+      <ion-card-subtitle>Toast & Action Sheet</ion-card-subtitle>
+      <ion-card-title>Tasks 5 & 6</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-button expand="block" color="success" (click)="showToast()">
+        Show Toast
+      </ion-button>
+      <ion-button expand="block" color="warning" (click)="presentActionSheet()">
+        Present Action Sheet
+      </ion-button>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-card>
+    <ion-card-header>
+      <ion-card-subtitle>Services & API</ion-card-subtitle>
+      <ion-card-title>Tasks 7 & 8</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-list>
+        <ion-list-header>
+          <ion-label>User List</ion-label>
+        </ion-list-header>
+        <ion-item *ngFor="let user of users">
+          {{ user.name }}
+        </ion-item>
+      </ion-list>
+
+      <ion-list>
+        <ion-list-header>
+          <ion-label>First Five Post Titles</ion-label>
+        </ion-list-header>
+        <ion-item *ngFor="let post of postTitles">
+          {{ post }}
+        </ion-item>
+      </ion-list>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-card>
+    <ion-card-header>
+      <ion-card-subtitle>Storage & Modal</ion-card-subtitle>
+      <ion-card-title>Tasks 9 & 10</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-button expand="block" (click)="saveNameToStorage()">Save "Gagan"</ion-button>
+      <ion-button expand="block" color="medium" (click)="retrieveNameFromStorage()">
+        Retrieve Name
+      </ion-button>
+      <ion-button expand="block" color="dark" (click)="openProfileModal()">
+        Open Profile Modal
+      </ion-button>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-card>
+    <ion-card-header>
+      <ion-card-subtitle>Forms & Validation</ion-card-subtitle>
+      <ion-card-title>Tasks 11 & 12</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <form [formGroup]="contactForm" (ngSubmit)="submitForm()">
+        <ion-item>
+          <ion-label position="floating">Name</ion-label>
+          <ion-input type="text" formControlName="name"></ion-input>
+        </ion-item>
+        <ion-note color="danger" *ngIf="contactForm.get('name')?.invalid && contactForm.get('name')?.touched">
+          Name is required.
+        </ion-note>
+
+        <ion-item>
+          <ion-label position="floating">Email</ion-label>
+          <ion-input type="email" formControlName="email"></ion-input>
+        </ion-item>
+        <ion-note color="danger" *ngIf="contactForm.get('email')?.invalid && contactForm.get('email')?.touched">
+          Enter a valid email.
+        </ion-note>
+
+        <ion-button type="submit" expand="block" [disabled]="contactForm.invalid">
+          Submit
+        </ion-button>
+      </form>
+
+      <ion-card *ngIf="submittedValue" class="submitted-card">
+        <ion-card-header>
+          <ion-card-title>Submitted Values</ion-card-title>
+        </ion-card-header>
+        <ion-card-content>
+          <p><strong>Name:</strong> {{ submittedValue!.name }}</p>
+          <p><strong>Email:</strong> {{ submittedValue!.email }}</p>
+        </ion-card-content>
+      </ion-card>
+    </ion-card-content>
+  </ion-card>
+</ion-content>
